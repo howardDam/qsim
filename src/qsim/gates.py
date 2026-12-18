@@ -21,6 +21,19 @@ CCX[3, 3] = 0
 CCX[3, 7] = 1
 CCX[7, 3] = 1
 CCX[7, 7] = 0
-def rz(theta): raise NotImplementedError
-def ry(theta): raise NotImplementedError
-def controlled(U): raise NotImplementedError
+def rz(theta: float) -> np.ndarray:
+    """Rotation around the Z-axis: exp(-i * theta/2 * Z)."""
+    return np.array([
+        [np.exp(-1j * theta / 2), 0],
+        [0, np.exp(1j * theta / 2)],
+    ], dtype=complex)
+
+
+def ry(theta: float) -> np.ndarray:
+    """Rotation around the Y-axis: exp(-i * theta/2 * Y)."""
+    c = np.cos(theta / 2)
+    s = np.sin(theta / 2)
+    return np.array([
+        [c, -s],
+        [s, c],
+    ], dtype=complex)
