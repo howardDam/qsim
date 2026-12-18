@@ -1,5 +1,10 @@
 import numpy as np
-def zero_state(n): raise NotImplementedError
+def zero_state(n):
+    if n < 0:
+        raise ValueError("Number of qubits must be non-negative.")
+    state = np.zeros(2**n, dtype=complex)
+    state[0] = 1.0 + 0.0j
+    return state
 def basis_state(bits): raise NotImplementedError
 def probabilities(psi): raise NotImplementedError
 def is_normalized(psi, tol=1e-10): raise NotImplementedError
