@@ -7,14 +7,16 @@ def zero_state(n):
     state[0] = 1.0 + 0.0j
     return state
 
-def basis_state(bits): 
+def basis_state(bits):
+    if isinstance(bits, str):
+        bits = [int(ch) for ch in bits]
     if not bits or any(bit not in (0, 1) for bit in bits):
         raise ValueError("Bits must be a non-empty list of 0s and 1s.")
     n = len(bits)
-    idx = int(bits, 2)
-    vec = np.zeros(1 << n, dtype=complex)
-    vec[idx] = 1.0 + 0.0j
-    return vec 
+    idx = int("".join(str(b) for b in bits), 2)
+    state = np.zeros(2**n, dtype=complex)
+    state[idx] = 1.0 + 0.0j
+    return state
 
 def probabilities(psi): 
     arr = np.asarray(psi, dtype=complex)
