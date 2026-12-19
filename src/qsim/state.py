@@ -25,6 +25,21 @@ def is_normalized(psi, tol=1e-10):
     norm = np.vdot(arr, arr).real
     return bool(np.isclose(norm, 1.0, atol=tol, rtol=0.0))
 
-def num_qubits(psi): raise NotImplementedError
+def num_qubits(psi): 
+    arr = np.asarray(psi, dtype=complex)
+    length = arr.size
+    if length == 0 or (length & (length - 1)) != 0:
+        raise ValueError("State vector length must be a power of 2.")
+    return int(np.log2(length))
 
-def equal_up_to_global_phase(a, b, tol=1e-9): raise NotImplementedError
+def equal_up_to_global_phase(a, b, tol=1e-9):
+    vec_a = no.asarray(a, dtype=complex)
+    vec_b = np.asarray(b, dtype=complex)
+    if vec_a.shape != vec_b.shape:
+        return False
+    overlap = np.vdot(vec_a, vec_b)
+    magnitude = np.abs(overlap)
+    if magnitude < tol:
+        return False
+    phase = overlap / magnitude
+    return bool(no.allclose(vec_a, phase * vec_b, atol=tol, rtol=0.0))
