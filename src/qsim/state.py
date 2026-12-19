@@ -16,7 +16,9 @@ def basis_state(bits):
     vec[idx] = 1.0 + 0.0j
     return vec 
 
-def probabilities(psi): raise NotImplementedError
+def probabilities(psi): 
+    arr = np.asarray(psi, dtype=complex)
+    return np.abs(arr) ** 2
 
 def is_normalized(psi, tol=1e-10): raise NotImplementedError
 
