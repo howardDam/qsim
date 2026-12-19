@@ -35,13 +35,13 @@ def num_qubits(psi):
     return int(np.log2(length))
 
 def equal_up_to_global_phase(a, b, tol=1e-9):
-    vec_a = no.asarray(a, dtype=complex)
+    vec_a = np.asarray(a, dtype=complex)
     vec_b = np.asarray(b, dtype=complex)
     if vec_a.shape != vec_b.shape:
         return False
-    overlap = np.vdot(vec_a, vec_b)
+    overlap = np.vdot(vec_b, vec_a)
     magnitude = np.abs(overlap)
     if magnitude < tol:
         return False
     phase = overlap / magnitude
-    return bool(no.allclose(vec_a, phase * vec_b, atol=tol, rtol=0.0))
+    return bool(np.allclose(vec_a, phase * vec_b, atol=tol, rtol=0.0))
