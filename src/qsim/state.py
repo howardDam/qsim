@@ -20,7 +20,10 @@ def probabilities(psi):
     arr = np.asarray(psi, dtype=complex)
     return np.abs(arr) ** 2
 
-def is_normalized(psi, tol=1e-10): raise NotImplementedError
+def is_normalized(psi, tol=1e-10): 
+    arr = np.asarray(psi, dtype=complex)
+    norm = np.vdot(arr, arr).real
+    return bool(np.isclose(norm, 1.0, atol=tol, rtol=0.0))
 
 def num_qubits(psi): raise NotImplementedError
 
