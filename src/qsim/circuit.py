@@ -43,3 +43,6 @@ class Circuit:
             e[j] = 1
             cols.append(self.statevector(e))
         return np.array(cols).T
+
+    def counts(self, shots=1024, rng=None):
+        return sample_counts(self.statevector(), shots, rng)
